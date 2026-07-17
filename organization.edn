@@ -1,0 +1,11 @@
+;; Real-world organization identity/contact.
+;; :head-role is institutional title only -- no personal names.
+{:name-en "Dansk Industri (DI, Confederation of Danish Industry)"
+ :abbreviation "DI"
+ :official-url "https://www.danskindustri.dk/"
+ :wikidata "Q3374832"
+ :isic "9411"
+ :country "DNK"
+ :established-date "1992"
+ :head-role-note "institutional office title only (CEO/Chairman); personal names of current/former office-holders incidentally encountered but never persisted here"
+ :sourced-from "danskindustri.dk's own domain did not surface a navigable founding-history page this tick (main page rendered but had no historical content; a guessed history-page URL 404'd). Verified instead directly (WebFetch) against en.wikipedia.org's own article, which states verbatim: 'The first employer association in Denmark was established in 1885 by companies within the iron industry in Copenhagen' and 'In 1992 Industriens Arbejdsgivere merged with Industrirådet under the name Dansk Industri'. The 1992 date is independently corroborated by Wikidata Q3374832's own inception statement."}

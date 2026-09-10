@@ -25,16 +25,36 @@
 (def ^:private slug "di")
 (def ^:private fields
   ["id" "title" "association" "isic" "country" "kind" "url" "url-provenance"
-   "established-date" "retrieved-at"])
+   "established-date" "last-revised-date" "retrieved-at"])
 (def ^:private kw->field
   {"id" :association-rule/id "title" :association-rule/title
    "association" :association-rule/association "isic" :association-rule/isic
    "country" :association-rule/country "kind" :association-rule/kind
    "url" :association-rule/url "url-provenance" :association-rule/url-provenance
    "established-date" :association-rule/established-date
+   "last-revised-date" :association-rule/last-revised-date
    "retrieved-at" :association-rule/retrieved-at})
 (def ^:private entries (vec (facts/spec-basis slug)))
-(def ^:private topic-order [["governance"] ["governance"]])
+(def ^:private topic-order
+  [["governance"]
+   ["governance"]
+   ["governance" "constitution"]
+   ["governance" "constitution"]
+   ["governance" "constitution"]
+   ["governance" "constitution"]
+   ["governance" "constitution" "labor"]
+   ["governance" "constitution"]
+   ["governance" "constitution" "labor"]
+   ["governance" "constitution"]
+   ["governance" "constitution"]
+   ["membership"]
+   ["governance" "membership"]
+   ["identifier"]
+   ["governance" "identifier"]
+   ["governance"]
+   ["membership"]
+   ["finance"]
+   ["identifier"]])
 
 (deftest the-fixture-reads-a-real-catalog
   ;; An empty catalog compares equal to an empty port.

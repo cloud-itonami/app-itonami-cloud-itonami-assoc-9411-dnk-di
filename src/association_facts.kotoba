@@ -18,14 +18,15 @@
 
 (defn association-covered? [a :string] :bool (string=? a "di"))
 
-(defn entry-count [a :string] :i64 (if (association-covered? a) 2 0))
+(defn entry-count [a :string] :i64 (if (association-covered? a) 19 0))
 
 (defn valid-entry? [a :string i :i64] :bool
-  (if (association-covered? a) (if (< i 0) false (< i 2)) false))
+  (if (association-covered? a) (if (< i 0) false (< i 19)) false))
 
 (defn entry-field [a :string i :i64 f :string] [:option :string]
   (if (valid-entry? a i)
-    (if (= i 0)
+    (cond
+      (= i 0)
       (cond
         (string=? f "id") (option-some-of [:option :string] "di.predecessor-1885-copenhagen-iron-industry")
         (string=? f "title") (option-some-of [:option :string] "The first employer association in Denmark was established in 1885 by companies within the iron industry in Copenhagen (Wikipedia) -- DI's earliest predecessor lineage")
@@ -37,8 +38,9 @@
         (string=? f "url-provenance") (option-some-of [:option :string] "wikipedia-corroborated")
         (string=? f "established-date") (option-some-of [:option :string] "1885")
         (string=? f "retrieved-at") (option-some-of [:option :string] "2026-07-17")
-        :else (option-none-of [:option :string])
-        )
+        :else (option-none-of [:option :string]))
+
+      (= i 1)
       (cond
         (string=? f "id") (option-some-of [:option :string] "di.founding-1992-merger")
         (string=? f "title") (option-some-of [:option :string] "Dansk Industri (DI) formed in 1992 via merger of Industriens Arbejdsgivere and Industrirådet (Wikipedia, corroborated by Wikidata Q3374832 inception statement)")
@@ -50,41 +52,462 @@
         (string=? f "url-provenance") (option-some-of [:option :string] "wikipedia-corroborated")
         (string=? f "established-date") (option-some-of [:option :string] "1992")
         (string=? f "retrieved-at") (option-some-of [:option :string] "2026-07-17")
-        :else (option-none-of [:option :string])
-        )
-      )
+        :else (option-none-of [:option :string]))
+
+      (= i 2)
+      (cond
+        (string=? f "id") (option-some-of [:option :string] "di.statutes-in-force-2025-09-30")
+        (string=? f "title") (option-some-of [:option :string] "DI's articles of association in force are Vedtægter for DI pr. 30. september 2025; their own § 32 reads 'Disse vedtægter træder i kraft ved vedtagelsen den 30. september 2025'")
+        (string=? f "association") (option-some-of [:option :string] "di")
+        (string=? f "isic") (option-some-of [:option :string] "9411")
+        (string=? f "country") (option-some-of [:option :string] "DNK")
+        (string=? f "kind") (option-some-of [:option :string] "constitutive-instrument")
+        (string=? f "url") (option-some-of [:option :string] "https://www.danskindustri.dk/vi-radgiver-dig/di-dokumenter-for-virksomhed/publikationer/dis-vedtagter/")
+        (string=? f "url-provenance") (option-some-of [:option :string] "official-danskindustri-dk")
+        (string=? f "established-date") (option-some-of [:option :string] "2025-09-30")
+        (string=? f "retrieved-at") (option-some-of [:option :string] "2026-09-10")
+        :else (option-none-of [:option :string]))
+
+      (= i 3)
+      (cond
+        (string=? f "id") (option-some-of [:option :string] "di.name-and-domicile-statute-1")
+        (string=? f "title") (option-some-of [:option :string] "§ 1 stk. 1-2: the organisation's name is 'DI', with 'Dansk Industri' and 'Danske Industrier' also usable; its domicile is Københavns Kommune; it is a sammenslutning (association) of enterprises in Denmark")
+        (string=? f "association") (option-some-of [:option :string] "di")
+        (string=? f "isic") (option-some-of [:option :string] "9411")
+        (string=? f "country") (option-some-of [:option :string] "DNK")
+        (string=? f "kind") (option-some-of [:option :string] "constitutive-instrument")
+        (string=? f "url") (option-some-of [:option :string] "https://www.danskindustri.dk/vi-radgiver-dig/di-dokumenter-for-virksomhed/publikationer/dis-vedtagter/")
+        (string=? f "url-provenance") (option-some-of [:option :string] "official-danskindustri-dk")
+        (string=? f "established-date") (option-some-of [:option :string] "2025-09-30")
+        (string=? f "retrieved-at") (option-some-of [:option :string] "2026-09-10")
+        :else (option-none-of [:option :string]))
+
+      (= i 4)
+      (cond
+        (string=? f "id") (option-some-of [:option :string] "di.purpose-statute-2")
+        (string=? f "title") (option-some-of [:option :string] "§ 2 stk. 1 states five statutory objects: to act for Danish business interests; to strengthen its competitiveness and reputation; to secure the freest possible conditions for management, production and sales; to work for good relations between company managements and employees; and to give DIO members financial support during industrial disputes")
+        (string=? f "association") (option-some-of [:option :string] "di")
+        (string=? f "isic") (option-some-of [:option :string] "9411")
+        (string=? f "country") (option-some-of [:option :string] "DNK")
+        (string=? f "kind") (option-some-of [:option :string] "constitutive-instrument")
+        (string=? f "url") (option-some-of [:option :string] "https://www.danskindustri.dk/vi-radgiver-dig/di-dokumenter-for-virksomhed/publikationer/dis-vedtagter/")
+        (string=? f "url-provenance") (option-some-of [:option :string] "official-danskindustri-dk")
+        (string=? f "established-date") (option-some-of [:option :string] "2025-09-30")
+        (string=? f "retrieved-at") (option-some-of [:option :string] "2026-09-10")
+        :else (option-none-of [:option :string]))
+
+      (= i 5)
+      (cond
+        (string=? f "id") (option-some-of [:option :string] "di.da-obligations-statute-2-4")
+        (string=? f "title") (option-some-of [:option :string] "§ 2 stk. 4: by agreement with the DIOs, DI performs the tasks and assumes the obligations that follow from the DIOs' membership of DA (Dansk Arbejdsgiverforening) -- DI's own statutes place it beneath the DA layer for those duties")
+        (string=? f "association") (option-some-of [:option :string] "di")
+        (string=? f "isic") (option-some-of [:option :string] "9411")
+        (string=? f "country") (option-some-of [:option :string] "DNK")
+        (string=? f "kind") (option-some-of [:option :string] "constitutive-instrument")
+        (string=? f "url") (option-some-of [:option :string] "https://www.danskindustri.dk/vi-radgiver-dig/di-dokumenter-for-virksomhed/publikationer/dis-vedtagter/")
+        (string=? f "url-provenance") (option-some-of [:option :string] "official-danskindustri-dk")
+        (string=? f "established-date") (option-some-of [:option :string] "2025-09-30")
+        (string=? f "retrieved-at") (option-some-of [:option :string] "2026-09-10")
+        :else (option-none-of [:option :string]))
+
+      (= i 6)
+      (cond
+        (string=? f "id") (option-some-of [:option :string] "di.conflict-support-statute-7")
+        (string=? f "title") (option-some-of [:option :string] "§ 7: DI pays konfliktunderstøttelse to DIO members under a regulativ approved by the forretningsudvalg, for lawfully notified conflicts and for conflicts in breach of collective agreement alike; it is measured against the company's subscription-liable payroll and may not exceed the loss actually suffered")
+        (string=? f "association") (option-some-of [:option :string] "di")
+        (string=? f "isic") (option-some-of [:option :string] "9411")
+        (string=? f "country") (option-some-of [:option :string] "DNK")
+        (string=? f "kind") (option-some-of [:option :string] "constitutive-instrument")
+        (string=? f "url") (option-some-of [:option :string] "https://www.danskindustri.dk/vi-radgiver-dig/di-dokumenter-for-virksomhed/publikationer/dis-vedtagter/")
+        (string=? f "url-provenance") (option-some-of [:option :string] "official-danskindustri-dk")
+        (string=? f "established-date") (option-some-of [:option :string] "2025-09-30")
+        (string=? f "retrieved-at") (option-some-of [:option :string] "2026-09-10")
+        :else (option-none-of [:option :string]))
+
+      (= i 7)
+      (cond
+        (string=? f "id") (option-some-of [:option :string] "di.general-assembly-statute-18")
+        (string=? f "title") (option-some-of [:option :string] "§ 18: the generalforsamling holds the highest authority in all DI matters and its lawful decisions bind every member; member companies appoint 300 delegates, apportioned by the proportionate weight of their subscription to DI in the calendar year before the ordinary annual general assembly")
+        (string=? f "association") (option-some-of [:option :string] "di")
+        (string=? f "isic") (option-some-of [:option :string] "9411")
+        (string=? f "country") (option-some-of [:option :string] "DNK")
+        (string=? f "kind") (option-some-of [:option :string] "constitutive-instrument")
+        (string=? f "url") (option-some-of [:option :string] "https://www.danskindustri.dk/vi-radgiver-dig/di-dokumenter-for-virksomhed/publikationer/dis-vedtagter/")
+        (string=? f "url-provenance") (option-some-of [:option :string] "official-danskindustri-dk")
+        (string=? f "established-date") (option-some-of [:option :string] "2025-09-30")
+        (string=? f "retrieved-at") (option-some-of [:option :string] "2026-09-10")
+        :else (option-none-of [:option :string]))
+
+      (= i 8)
+      (cond
+        (string=? f "id") (option-some-of [:option :string] "di.main-board-statute-19")
+        (string=? f "title") (option-some-of [:option :string] "§ 19: the hovedbestyrelse sets the political guidelines for DI's work and, for DIO members, holds the competence to decide on lockout and other collective industrial action; it adopts DI's budget and must have the audited annual report before it by the end of April")
+        (string=? f "association") (option-some-of [:option :string] "di")
+        (string=? f "isic") (option-some-of [:option :string] "9411")
+        (string=? f "country") (option-some-of [:option :string] "DNK")
+        (string=? f "kind") (option-some-of [:option :string] "constitutive-instrument")
+        (string=? f "url") (option-some-of [:option :string] "https://www.danskindustri.dk/vi-radgiver-dig/di-dokumenter-for-virksomhed/publikationer/dis-vedtagter/")
+        (string=? f "url-provenance") (option-some-of [:option :string] "official-danskindustri-dk")
+        (string=? f "established-date") (option-some-of [:option :string] "2025-09-30")
+        (string=? f "retrieved-at") (option-some-of [:option :string] "2026-09-10")
+        :else (option-none-of [:option :string]))
+
+      (= i 9)
+      (cond
+        (string=? f "id") (option-some-of [:option :string] "di.regional-associations-statute-12")
+        (string=? f "title") (option-some-of [:option :string] "§ 12: the forretningsudvalg may establish regionalforeninger to gather member companies within regional areas; they run on standard statutes it has approved, must state that they respect political guidelines set by DI's governing bodies, and levy no separate subscription")
+        (string=? f "association") (option-some-of [:option :string] "di")
+        (string=? f "isic") (option-some-of [:option :string] "9411")
+        (string=? f "country") (option-some-of [:option :string] "DNK")
+        (string=? f "kind") (option-some-of [:option :string] "constitutive-instrument")
+        (string=? f "url") (option-some-of [:option :string] "https://www.danskindustri.dk/vi-radgiver-dig/di-dokumenter-for-virksomhed/publikationer/dis-vedtagter/")
+        (string=? f "url-provenance") (option-some-of [:option :string] "official-danskindustri-dk")
+        (string=? f "established-date") (option-some-of [:option :string] "2025-09-30")
+        (string=? f "retrieved-at") (option-some-of [:option :string] "2026-09-10")
+        :else (option-none-of [:option :string]))
+
+      (= i 10)
+      (cond
+        (string=? f "id") (option-some-of [:option :string] "di.sector-communities-statute-13")
+        (string=? f "title") (option-some-of [:option :string] "§ 13: the hovedbestyrelse, on the forretningsudvalg's recommendation, may establish tværgående branchefællesskaber for member companies with shared interests, likewise on approved standard statutes that bind them to DI's political guidelines")
+        (string=? f "association") (option-some-of [:option :string] "di")
+        (string=? f "isic") (option-some-of [:option :string] "9411")
+        (string=? f "country") (option-some-of [:option :string] "DNK")
+        (string=? f "kind") (option-some-of [:option :string] "constitutive-instrument")
+        (string=? f "url") (option-some-of [:option :string] "https://www.danskindustri.dk/vi-radgiver-dig/di-dokumenter-for-virksomhed/publikationer/dis-vedtagter/")
+        (string=? f "url-provenance") (option-some-of [:option :string] "official-danskindustri-dk")
+        (string=? f "established-date") (option-some-of [:option :string] "2025-09-30")
+        (string=? f "retrieved-at") (option-some-of [:option :string] "2026-09-10")
+        :else (option-none-of [:option :string]))
+
+      (= i 11)
+      (cond
+        (string=? f "id") (option-some-of [:option :string] "di.membership-scale-2026")
+        (string=? f "title") (option-some-of [:option :string] "DI's own English profile: more than 20,000 member companies employing approximately 650,000 people, with around 1,200 DI staff, most in Copenhagen and the rest in offices in Brussels, Mumbai, Chennai, New York, Shanghai, Berlin, Nairobi, Seoul and Ho Chi Minh, plus partner offices in Australia, Brazil and Mexico")
+        (string=? f "association") (option-some-of [:option :string] "di")
+        (string=? f "isic") (option-some-of [:option :string] "9411")
+        (string=? f "country") (option-some-of [:option :string] "DNK")
+        (string=? f "kind") (option-some-of [:option :string] "governance-program")
+        (string=? f "url") (option-some-of [:option :string] "https://www.danskindustri.dk/english/about-di/who-are-we/")
+        (string=? f "url-provenance") (option-some-of [:option :string] "official-danskindustri-dk")
+        (string=? f "retrieved-at") (option-some-of [:option :string] "2026-09-10")
+        :else (option-none-of [:option :string]))
+
+      (= i 12)
+      (cond
+        (string=? f "id") (option-some-of [:option :string] "di.sector-federations-twelve")
+        (string=? f "title") (option-some-of [:option :string] "DI's own English organization page lists twelve sector federations a member may join -- DI Danish Commerce, DI Danish Service Industries, Danish Food and Drink Federation, DI Digital, DI Danish Energy Industries, DI Danish Transport Federation, DI Danish Professional Service Firms, DI Danish Construction, DI Danish Manufacturers, DI Life Science, DI Tourism Culture & Experiences and DI Biosolutions -- alongside 100 employers' associations linked to DI")
+        (string=? f "association") (option-some-of [:option :string] "di")
+        (string=? f "isic") (option-some-of [:option :string] "9411")
+        (string=? f "country") (option-some-of [:option :string] "DNK")
+        (string=? f "kind") (option-some-of [:option :string] "governance-program")
+        (string=? f "url") (option-some-of [:option :string] "https://www.danskindustri.dk/english/about-di/organization/")
+        (string=? f "url-provenance") (option-some-of [:option :string] "official-danskindustri-dk")
+        (string=? f "retrieved-at") (option-some-of [:option :string] "2026-09-10")
+        :else (option-none-of [:option :string]))
+
+      (= i 13)
+      (cond
+        (string=? f "id") (option-some-of [:option :string] "di.self-published-identifiers")
+        (string=? f "title") (option-some-of [:option :string] "DI publishes its own registry identifiers in the site footer: CVR-nr. 16077593 and Transparency-nr. 5749958415-41, at H. C. Andersens Boulevard 18, 1553 København V -- the two numbers that make the entries below checkable against registers DI does not control")
+        (string=? f "association") (option-some-of [:option :string] "di")
+        (string=? f "isic") (option-some-of [:option :string] "9411")
+        (string=? f "country") (option-some-of [:option :string] "DNK")
+        (string=? f "kind") (option-some-of [:option :string] "governance-program")
+        (string=? f "url") (option-some-of [:option :string] "https://www.danskindustri.dk/om-di/hvad-er-di/")
+        (string=? f "url-provenance") (option-some-of [:option :string] "official-danskindustri-dk")
+        (string=? f "retrieved-at") (option-some-of [:option :string] "2026-09-10")
+        :else (option-none-of [:option :string]))
+
+      (= i 14)
+      (cond
+        (string=? f "id") (option-some-of [:option :string] "di.eu-transparency-register-2008")
+        (string=? f "title") (option-some-of [:option :string] "The EU Transparency Register's own record for 'Confederation of Danish Industry', REG number 5749958415-41: registered 23/09/2008, status Activated, category 'Trade and business associations', last registrant update 24/08/2026 with the next annual update due 20/02/2027")
+        (string=? f "association") (option-some-of [:option :string] "di")
+        (string=? f "isic") (option-some-of [:option :string] "9411")
+        (string=? f "country") (option-some-of [:option :string] "DNK")
+        (string=? f "kind") (option-some-of [:option :string] "governance-program")
+        (string=? f "url") (option-some-of [:option :string] "https://ec.europa.eu/transparencyregister/public/PUBLIC/ORGANISATION/5749958415-41")
+        (string=? f "url-provenance") (option-some-of [:option :string] "official-eu-transparency-register")
+        (string=? f "established-date") (option-some-of [:option :string] "2008-09-23")
+        (string=? f "last-revised-date") (option-some-of [:option :string] "2026-08-24")
+        (string=? f "retrieved-at") (option-some-of [:option :string] "2026-09-10")
+        :else (option-none-of [:option :string]))
+
+      (= i 15)
+      (cond
+        (string=? f "id") (option-some-of [:option :string] "di.eu-relations-office-brussels")
+        (string=? f "title") (option-some-of [:option :string] "In its Transparency Register declaration DI gives its head office as H.C. Andersen Boulevard 18, 1553 Copenhagen V and a separate office in charge of EU relations at Avenue de Cortenbergh 168, 1000 Brussels, declaring representation at European, global, national and regional/local level")
+        (string=? f "association") (option-some-of [:option :string] "di")
+        (string=? f "isic") (option-some-of [:option :string] "9411")
+        (string=? f "country") (option-some-of [:option :string] "DNK")
+        (string=? f "kind") (option-some-of [:option :string] "governance-program")
+        (string=? f "url") (option-some-of [:option :string] "https://ec.europa.eu/transparencyregister/public/PUBLIC/ORGANISATION/5749958415-41")
+        (string=? f "url-provenance") (option-some-of [:option :string] "official-eu-transparency-register")
+        (string=? f "retrieved-at") (option-some-of [:option :string] "2026-09-10")
+        :else (option-none-of [:option :string]))
+
+      (= i 16)
+      (cond
+        (string=? f "id") (option-some-of [:option :string] "di.eu-declared-affiliations")
+        (string=? f "title") (option-some-of [:option :string] "DI's Transparency Register declaration lists its own memberships of other bodies, among them BUSINESSEUROPE, The Confederation of Danish Employers (DA), CEEMET, ICC, BIAC (Business at OECD), DIGITALEUROPE, CEFIC, CECIMO and FoodDrinkEurope -- DI's federation upward, in DI's own words")
+        (string=? f "association") (option-some-of [:option :string] "di")
+        (string=? f "isic") (option-some-of [:option :string] "9411")
+        (string=? f "country") (option-some-of [:option :string] "DNK")
+        (string=? f "kind") (option-some-of [:option :string] "governance-program")
+        (string=? f "url") (option-some-of [:option :string] "https://ec.europa.eu/transparencyregister/public/PUBLIC/ORGANISATION/5749958415-41")
+        (string=? f "url-provenance") (option-some-of [:option :string] "official-eu-transparency-register")
+        (string=? f "retrieved-at") (option-some-of [:option :string] "2026-09-10")
+        :else (option-none-of [:option :string]))
+
+      (= i 17)
+      (cond
+        (string=? f "id") (option-some-of [:option :string] "di.eu-declared-annual-cost-2025")
+        (string=? f "title") (option-some-of [:option :string] "For the closed financial year 01/2025-12/2025 DI declares annual costs of EUR 2,250,000-2,499,999 for activities covered by the Transparency Register, no EU grants and no intermediaries, with 10.9 full-time equivalents engaged")
+        (string=? f "association") (option-some-of [:option :string] "di")
+        (string=? f "isic") (option-some-of [:option :string] "9411")
+        (string=? f "country") (option-some-of [:option :string] "DNK")
+        (string=? f "kind") (option-some-of [:option :string] "governance-program")
+        (string=? f "url") (option-some-of [:option :string] "https://ec.europa.eu/transparencyregister/public/PUBLIC/ORGANISATION/5749958415-41")
+        (string=? f "url-provenance") (option-some-of [:option :string] "official-eu-transparency-register")
+        (string=? f "established-date") (option-some-of [:option :string] "2025-12-31")
+        (string=? f "retrieved-at") (option-some-of [:option :string] "2026-09-10")
+        :else (option-none-of [:option :string]))
+
+      (= i 18)
+      (cond
+        (string=? f "id") (option-some-of [:option :string] "di.lei-registration-lapsed")
+        (string=? f "title") (option-some-of [:option :string] "GLEIF holds LEI 5493005AKRE38Z596314 for 'DI' in DK, FULLY_CORROBORATED and validated as 16077593 at RA000170 (the Danish CVR) -- the entity is ACTIVE but the LEI registration status is LAPSED, initially registered 2021-03-11, next renewal due 2022-01-25 and last updated 2023-10-19")
+        (string=? f "association") (option-some-of [:option :string] "di")
+        (string=? f "isic") (option-some-of [:option :string] "9411")
+        (string=? f "country") (option-some-of [:option :string] "DNK")
+        (string=? f "kind") (option-some-of [:option :string] "governance-program")
+        (string=? f "url") (option-some-of [:option :string] "https://api.gleif.org/api/v1/lei-records/5493005AKRE38Z596314")
+        (string=? f "url-provenance") (option-some-of [:option :string] "official-gleif")
+        (string=? f "established-date") (option-some-of [:option :string] "2021-03-11")
+        (string=? f "last-revised-date") (option-some-of [:option :string] "2023-10-19")
+        (string=? f "retrieved-at") (option-some-of [:option :string] "2026-09-10")
+        :else (option-none-of [:option :string]))
+      :else (option-none-of [:option :string]))
     (option-none-of [:option :string])))
 
 (defn topic-count [a :string i :i64] :i64
   (if (valid-entry? a i)
-    (if (= i 0) 1 (if (= i 1) 1 0))
+    (cond
+      (= i 0) 1
+      (= i 1) 1
+      (= i 2) 2
+      (= i 3) 2
+      (= i 4) 2
+      (= i 5) 2
+      (= i 6) 3
+      (= i 7) 2
+      (= i 8) 3
+      (= i 9) 2
+      (= i 10) 2
+      (= i 11) 1
+      (= i 12) 2
+      (= i 13) 1
+      (= i 14) 2
+      (= i 15) 1
+      (= i 16) 1
+      (= i 17) 1
+      (= i 18) 1
+      :else 0)
     0))
 
 (defn topic [a :string i :i64 t :i64] [:option :string]
   (if (valid-entry? a i)
-    (if (= i 0)
-      (if (= t 0) (option-some-of [:option :string] "governance") (option-none-of [:option :string]))
-    (if (= i 1)
-      (if (= t 0) (option-some-of [:option :string] "governance") (option-none-of [:option :string]))
-    (option-none-of [:option :string])))
+    (cond
+      (= i 0)
+      (cond
+        (= t 0) (option-some-of [:option :string] "governance")
+        :else (option-none-of [:option :string]))
+
+      (= i 1)
+      (cond
+        (= t 0) (option-some-of [:option :string] "governance")
+        :else (option-none-of [:option :string]))
+
+      (= i 2)
+      (cond
+        (= t 0) (option-some-of [:option :string] "governance")
+        (= t 1) (option-some-of [:option :string] "constitution")
+        :else (option-none-of [:option :string]))
+
+      (= i 3)
+      (cond
+        (= t 0) (option-some-of [:option :string] "governance")
+        (= t 1) (option-some-of [:option :string] "constitution")
+        :else (option-none-of [:option :string]))
+
+      (= i 4)
+      (cond
+        (= t 0) (option-some-of [:option :string] "governance")
+        (= t 1) (option-some-of [:option :string] "constitution")
+        :else (option-none-of [:option :string]))
+
+      (= i 5)
+      (cond
+        (= t 0) (option-some-of [:option :string] "governance")
+        (= t 1) (option-some-of [:option :string] "constitution")
+        :else (option-none-of [:option :string]))
+
+      (= i 6)
+      (cond
+        (= t 0) (option-some-of [:option :string] "governance")
+        (= t 1) (option-some-of [:option :string] "constitution")
+        (= t 2) (option-some-of [:option :string] "labor")
+        :else (option-none-of [:option :string]))
+
+      (= i 7)
+      (cond
+        (= t 0) (option-some-of [:option :string] "governance")
+        (= t 1) (option-some-of [:option :string] "constitution")
+        :else (option-none-of [:option :string]))
+
+      (= i 8)
+      (cond
+        (= t 0) (option-some-of [:option :string] "governance")
+        (= t 1) (option-some-of [:option :string] "constitution")
+        (= t 2) (option-some-of [:option :string] "labor")
+        :else (option-none-of [:option :string]))
+
+      (= i 9)
+      (cond
+        (= t 0) (option-some-of [:option :string] "governance")
+        (= t 1) (option-some-of [:option :string] "constitution")
+        :else (option-none-of [:option :string]))
+
+      (= i 10)
+      (cond
+        (= t 0) (option-some-of [:option :string] "governance")
+        (= t 1) (option-some-of [:option :string] "constitution")
+        :else (option-none-of [:option :string]))
+
+      (= i 11)
+      (cond
+        (= t 0) (option-some-of [:option :string] "membership")
+        :else (option-none-of [:option :string]))
+
+      (= i 12)
+      (cond
+        (= t 0) (option-some-of [:option :string] "governance")
+        (= t 1) (option-some-of [:option :string] "membership")
+        :else (option-none-of [:option :string]))
+
+      (= i 13)
+      (cond
+        (= t 0) (option-some-of [:option :string] "identifier")
+        :else (option-none-of [:option :string]))
+
+      (= i 14)
+      (cond
+        (= t 0) (option-some-of [:option :string] "governance")
+        (= t 1) (option-some-of [:option :string] "identifier")
+        :else (option-none-of [:option :string]))
+
+      (= i 15)
+      (cond
+        (= t 0) (option-some-of [:option :string] "governance")
+        :else (option-none-of [:option :string]))
+
+      (= i 16)
+      (cond
+        (= t 0) (option-some-of [:option :string] "membership")
+        :else (option-none-of [:option :string]))
+
+      (= i 17)
+      (cond
+        (= t 0) (option-some-of [:option :string] "finance")
+        :else (option-none-of [:option :string]))
+
+      (= i 18)
+      (cond
+        (= t 0) (option-some-of [:option :string] "identifier")
+        :else (option-none-of [:option :string]))
+
+      :else (option-none-of [:option :string]))
     (option-none-of [:option :string])))
 
 (defn by-topic-count [a :string candidate :string] :i64
   (if (association-covered? a)
-    (if (string=? candidate "governance") 2 0)
+    (cond
+      (string=? candidate "governance") 14
+      (string=? candidate "constitution") 9
+      (string=? candidate "labor") 2
+      (string=? candidate "membership") 3
+      (string=? candidate "identifier") 3
+      (string=? candidate "finance") 1
+      :else 0)
     0))
 
 (defn by-topic-id [a :string candidate :string i :i64] [:option :string]
   (if (association-covered? a)
-    (if (= i 0)
-      (if (string=? candidate "governance") (entry-field a 0 "id") (option-none-of [:option :string]))
-      (option-none-of [:option :string]))
+    (cond
+      (string=? candidate "governance")
+      (cond
+        (= i 0) (entry-field a 0 "id")
+        (= i 1) (entry-field a 1 "id")
+        (= i 2) (entry-field a 2 "id")
+        (= i 3) (entry-field a 3 "id")
+        (= i 4) (entry-field a 4 "id")
+        (= i 5) (entry-field a 5 "id")
+        (= i 6) (entry-field a 6 "id")
+        (= i 7) (entry-field a 7 "id")
+        (= i 8) (entry-field a 8 "id")
+        (= i 9) (entry-field a 9 "id")
+        (= i 10) (entry-field a 10 "id")
+        (= i 11) (entry-field a 12 "id")
+        (= i 12) (entry-field a 14 "id")
+        (= i 13) (entry-field a 15 "id")
+        :else (option-none-of [:option :string]))
+
+      (string=? candidate "constitution")
+      (cond
+        (= i 0) (entry-field a 2 "id")
+        (= i 1) (entry-field a 3 "id")
+        (= i 2) (entry-field a 4 "id")
+        (= i 3) (entry-field a 5 "id")
+        (= i 4) (entry-field a 6 "id")
+        (= i 5) (entry-field a 7 "id")
+        (= i 6) (entry-field a 8 "id")
+        (= i 7) (entry-field a 9 "id")
+        (= i 8) (entry-field a 10 "id")
+        :else (option-none-of [:option :string]))
+
+      (string=? candidate "labor")
+      (cond
+        (= i 0) (entry-field a 6 "id")
+        (= i 1) (entry-field a 8 "id")
+        :else (option-none-of [:option :string]))
+
+      (string=? candidate "membership")
+      (cond
+        (= i 0) (entry-field a 11 "id")
+        (= i 1) (entry-field a 12 "id")
+        (= i 2) (entry-field a 16 "id")
+        :else (option-none-of [:option :string]))
+
+      (string=? candidate "identifier")
+      (cond
+        (= i 0) (entry-field a 13 "id")
+        (= i 1) (entry-field a 14 "id")
+        (= i 2) (entry-field a 18 "id")
+        :else (option-none-of [:option :string]))
+
+      (string=? candidate "finance")
+      (cond
+        (= i 0) (entry-field a 17 "id")
+        :else (option-none-of [:option :string]))
+
+      :else (option-none-of [:option :string]))
     (option-none-of [:option :string])))
 
 (defn coverage-note [a :string] [:option :string]
   (if (association-covered? a)
     (option-some-of [:option :string]
-      "cloud-itonami-assoc-9411-dnk-di Wave 0 (ADR-2607141700): 2 di entries seeded with an official citation. Extend the sovereign catalog; never fabricate a rule id/url.")
+      "cloud-itonami-assoc-9411-dnk-di Wave 0 (ADR-2607141700): 19 di entries. 17 cite a first-party register or DI's own statutes and site; the 2 lineage entries remain Wikipedia-sourced because danskindustri.dk publishes no founding history. Extend the sovereign catalog; never fabricate a rule id/url.")
     (option-none-of [:option :string])))
 
 (defn main [] :i64 0)

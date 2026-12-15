@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-9411-dnk-di
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.dnkindustryrulecatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-9411-dnk-di")
+  (:iri-base "https://itonami.cloud/ns/dnk-industry-rule-catalog#")
+
+  (class :dnk-industry-rule-catalog/RegulatoryRule
+    (:extends [:kotoba/Resource])
+    (:implements [:dnk-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :dnk-industry-rule-catalog/entityId)
+    (:required [:dnk-industry-rule-catalog/entityId :dnk-industry-rule-catalog/ruleCode :dnk-industry-rule-catalog/ruleTitle :dnk-industry-rule-catalog/ruleCategory :dnk-industry-rule-catalog/effectiveDate :dnk-industry-rule-catalog/revisionCount :dnk-industry-rule-catalog/isActive])
+    (:invariant "Every RegulatoryRule must be linked to at least one IsicClassification and must have a non-null effectiveDate.")
+    (:meaning "governs"))
+
+  (class :dnk-industry-rule-catalog/ComplianceFact
+    (:extends [:kotoba/Resource])
+    (:implements [:dnk-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :dnk-industry-rule-catalog/entityId)
+    (:required [:dnk-industry-rule-catalog/entityId :dnk-industry-rule-catalog/factStatement :dnk-industry-rule-catalog/verificationStatus :dnk-industry-rule-catalog/evidenceScore :dnk-industry-rule-catalog/recordedAt :dnk-industry-rule-catalog/isVerified])
+    (:invariant "A ComplianceFact cannot transition from verified to unverified once isVerified is true; only append-only audit entries may modify state.")
+    (:meaning "validates"))
+
+  (class :dnk-industry-rule-catalog/MemberOrganization
+    (:extends [:kotoba/Resource])
+    (:implements [:dnk-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :dnk-industry-rule-catalog/entityId)
+    (:required [:dnk-industry-rule-catalog/entityId :dnk-industry-rule-catalog/organizationName :dnk-industry-rule-catalog/cvrNumber :dnk-industry-rule-catalog/membershipTier :dnk-industry-rule-catalog/joinedDate :dnk-industry-rule-catalog/employeeCount :dnk-industry-rule-catalog/isActive])
+    (:invariant "A MemberOrganization with isActive=false must have no open DisputeRecords and no pending ComplianceFacts.")
+    (:meaning "enforces"))
+
+  (class :dnk-industry-rule-catalog/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:dnk-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :dnk-industry-rule-catalog/entityId)
+    (:required [:dnk-industry-rule-catalog/entityId :dnk-industry-rule-catalog/entryType :dnk-industry-rule-catalog/ledgerTimestamp :dnk-industry-rule-catalog/actorIdentifier :dnk-industry-rule-catalog/payloadHash :dnk-industry-rule-catalog/isImmutable])
+    (:invariant "Once isImmutable=true on an AuditLedgerEntry, no subsequent action may modify any property of that entry.")
+    (:meaning "guarantees"))
+
+  (class :dnk-industry-rule-catalog/IsicClassification
+    (:extends [:kotoba/Resource])
+    (:implements [:dnk-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :dnk-industry-rule-catalog/entityId)
+    (:required [:dnk-industry-rule-catalog/entityId :dnk-industry-rule-catalog/isicCode :dnk-industry-rule-catalog/isicDescription :dnk-industry-rule-catalog/sectionLetter :dnk-industry-rule-catalog/linkedCatalogCount :dnk-industry-rule-catalog/lastUpdated])
+    (:invariant "Every IsicClassification with isicCode='9411' must be linked to at least one RegulatoryRule in the Dansk Industri catalog.")
+    (:meaning "classifies"))
+
+  (class :dnk-industry-rule-catalog/DisputeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:dnk-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :dnk-industry-rule-catalog/entityId)
+    (:required [:dnk-industry-rule-catalog/entityId :dnk-industry-rule-catalog/disputeTitle :dnk-industry-rule-catalog/disputeStatus :dnk-industry-rule-catalog/raisedDate :dnk-industry-rule-catalog/resolutionDate :dnk-industry-rule-catalog/severityScore :dnk-industry-rule-catalog/isResolved])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A formal dispute raised by a member organization regarding compliance with a regulatory rule."))
+
+  (relation :dnk-industry-rule-catalog/memberOrganizationComplianceFacts
+    (:from :dnk-industry-rule-catalog/MemberOrganization)
+    (:to :dnk-industry-rule-catalog/ComplianceFact)
+    (:foreign-key :dnk-industry-rule-catalog/entityId))
+
+  (relation :dnk-industry-rule-catalog/regulatoryRuleComplianceFacts
+    (:from :dnk-industry-rule-catalog/RegulatoryRule)
+    (:to :dnk-industry-rule-catalog/ComplianceFact)
+    (:foreign-key :dnk-industry-rule-catalog/entityId))
+
+  (relation :dnk-industry-rule-catalog/regulatoryRuleAuditEntries
+    (:from :dnk-industry-rule-catalog/RegulatoryRule)
+    (:to :dnk-industry-rule-catalog/AuditLedgerEntry)
+    (:foreign-key :dnk-industry-rule-catalog/entityId))
+
+  (relation :dnk-industry-rule-catalog/isicClassificationRegulatoryRules
+    (:from :dnk-industry-rule-catalog/IsicClassification)
+    (:to :dnk-industry-rule-catalog/RegulatoryRule)
+    (:foreign-key :dnk-industry-rule-catalog/entityId))
+
+  (relation :dnk-industry-rule-catalog/disputeRecordMemberOrganization
+    (:from :dnk-industry-rule-catalog/MemberOrganization)
+    (:to :dnk-industry-rule-catalog/DisputeRecord)
+    (:foreign-key :dnk-industry-rule-catalog/entityId))
+
+  (action :dnk-industry-rule-catalog/register-regulatory-rule
+    (:target :dnk-industry-rule-catalog/RegulatoryRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new self-regulatory rule in the Dansk Industri catalog with initial metadata and effective date."))
+
+  (action :dnk-industry-rule-catalog/verify-compliance-fact
+    (:target :dnk-industry-rule-catalog/ComplianceFact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a compliance fact as independently verified and appends a verification entry to the audit ledger."))
+
+  (action :dnk-industry-rule-catalog/append-audit-ledger-entry
+    (:target :dnk-industry-rule-catalog/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the compliance audit ledger, capturing rule changes or verification events."))
+
+  (action :dnk-industry-rule-catalog/open-dispute-record
+    (:target :dnk-industry-rule-catalog/DisputeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new formal dispute record linking a member organization to a regulatory rule compliance concern."))
+
+  (action :dnk-industry-rule-catalog/resolve-dispute-record
+    (:target :dnk-industry-rule-catalog/DisputeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a dispute record as resolved, records the resolution date, and triggers an audit ledger entry."))
+
+)
